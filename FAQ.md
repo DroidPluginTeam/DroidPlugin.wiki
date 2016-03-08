@@ -2,7 +2,7 @@
 
 >  答：请先导入到Android Studio工程。你会发现有两个工程，一个是TestPlugin，它引用了DroidPlugin的库工程，通过代码简单展示了如何使用DroidPlugin；APITest是一个测试工程，编译后可以当作插件运行在插件系统，用来测试android的各种api。
 
-2.为什么我集成后，奇数次可以打开，偶数次就打不开了？
+2. 为什么我集成后，奇数次可以打开，偶数次就打不开了？
 
 >  答：请按照文档中修改`PluginManager.STUB_AUTHORITY_NAME="com.example.droidplugin_stub"`的值。
 
@@ -22,19 +22,19 @@
 
 > 答：不行。插件和宿主之间、插件之间都使用了不同的AssetManager加载资源，故它们的资源互相隔离，这样才可以实现插件免重新打包。只有这样严格的隔离，才能防止插件和宿主、插件之间的资源id不会冲突。其它插件则通过修改aapt，指定生成的资源id段来解决此事，私以为不够优雅。
 
-7.DroidPlugin支持插件带一个so库吗？64位支持如何？
+7. DroidPlugin支持插件带一个so库吗？64位支持如何？
 
 > 答：支持。64位支持情况请参见我的提交：[Commit 534a970](https://github.com/Qihoo360/DroidPlugin/commit/534a970440ff149f369f5a11611b191523a0ebe7 "commit 534a970")
 
-8.为什么编译无法通过，提示无法找到Class:`android.util.Singleton`？
+8. 为什么编译无法通过，提示无法找到Class:`android.util.Singleton`？
 
 >答：默认情况下，DroidPlugin项目可以在Android Studio下可以直接编译通过。如果你使用eclipse+ADT的方式，请将DroidPlugin/layoutlib.jar通过system lib的方式引入到编译环境中。
 
-9.为什么我编译运行demon程序后无法安装，`PluginManager.getInstance().installPackage(String filepath, int flags)`方法总是返回失败？
+9. 为什么我编译运行demon程序后无法安装，`PluginManager.getInstance().installPackage(String filepath, int flags)`方法总是返回失败？
 
 >答：无聊是Android Studio还是Eclipse+ADT请确保将manifestmerger.enabled选项设置为true。
 
-10.这个项目原理是什么？
+10. 这个项目原理是什么？
 
 >答：关键点有三个：1、apk共享进程；2、HOOK机制；3、占坑。当然这其中会有无数多的坑需要埋。具体可以参照源码。
 
