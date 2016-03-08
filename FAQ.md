@@ -32,7 +32,7 @@
 
 9.为什么我编译运行demon程序后无法安装，`PluginManager.getInstance().installPackage(String filepath, int flags)`方法总是返回失败？
 
->答：无聊是Android Studio还是Eclipse+ADT请确保将manifestmerger.enabled选项设置为true。
+>答：无论是Android Studio还是Eclipse+ADT请确保将manifestmerger.enabled选项设置为true。
 
 10.这个项目原理是什么？
 
